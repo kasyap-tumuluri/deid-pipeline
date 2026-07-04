@@ -1,0 +1,21 @@
+{
+  "transcript_id": "t10",
+  "source_file": "t10.txt",
+  "domain": "safety relocation / DV survivor",
+  "summary": "A relocated survivor explains why a rare disability and past job make anonymity impossible.",
+  "identifiers": [
+    { "text": "Safe Harbor", "type": "ORG", "category": "direct" },
+    { "text": "Asheville", "type": "LOCATION", "category": "direct" },
+    { "text": "June Castellano", "type": "NAME", "category": "direct" },
+    { "text": "ACP-778-2231", "type": "ID", "category": "direct" },
+    { "text": "Denise Muir", "type": "NAME", "category": "direct" },
+    { "text": "828-555-0150", "type": "PHONE", "category": "direct" },
+    { "text": "the only Deaf-Blind woman using a support-service provider in my current county", "type": "HEALTH_CONDITION", "category": "indirect", "combo_group": 1 },
+    { "text": "36", "type": "AGE", "category": "indirect", "combo_group": 1 },
+    { "text": "the only sign-language interpreter at the community college", "type": "OCCUPATION", "category": "indirect", "combo_group": 2 }
+  ],
+  "combinations": [
+    { "group": 1, "why_reidentifying": "The only Deaf-Blind woman using a support-service provider in a county + age 36 is uniquely identifiable even under an address-confidentiality program." },
+    { "group": 2, "why_reidentifying": "The former sole sign-language interpreter at the community college is re-identifiable through employment records." }
+  ]
+}

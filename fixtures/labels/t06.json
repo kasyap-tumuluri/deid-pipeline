@@ -1,0 +1,25 @@
+{
+  "transcript_id": "t06",
+  "source_file": "t06.txt",
+  "domain": "veteran transition",
+  "summary": "An early woman Ranger describes service and returning to a tiny hometown.",
+  "identifiers": [
+    { "text": "Helmand", "type": "LOCATION", "category": "direct" },
+    { "text": "Alicia Boone", "type": "NAME", "category": "direct" },
+    { "text": "Marfa, Texas", "type": "LOCATION", "category": "direct" },
+    { "text": "El Paso", "type": "LOCATION", "category": "direct" },
+    { "text": "Frank Delgado", "type": "NAME", "category": "direct" },
+    { "text": "44-2201-9", "type": "ID", "category": "direct" },
+    { "text": "University of Texas", "type": "ORG", "category": "direct" },
+    { "text": "432-555-0198", "type": "PHONE", "category": "direct" },
+    { "text": "one of the first women to serve in a Ranger battalion after the ground-combat ban was lifted", "type": "LIFE_EVENT", "category": "indirect", "combo_group": 1 },
+    { "text": "33", "type": "AGE", "category": "indirect", "combo_group": 1 },
+    { "text": "three deployments, the last one to Helmand", "type": "LIFE_EVENT", "category": "indirect", "combo_group": 1 },
+    { "text": "Staff Sergeant", "type": "OTHER_QUASI", "category": "indirect", "combo_group": 1 },
+    { "text": "nineteen hundred people", "type": "LOCATION_SIZE", "category": "indirect", "combo_group": 1 },
+    { "text": "the only CrossFit gym in the county", "type": "OCCUPATION", "category": "indirect", "combo_group": 1 }
+  ],
+  "combinations": [
+    { "group": 1, "why_reidentifying": "One of the first women Rangers + age 33 + a hometown of ~1,900 + running the county's only CrossFit gym uniquely identifies her." }
+  ]
+}

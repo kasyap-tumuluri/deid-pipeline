@@ -1,0 +1,26 @@
+{
+  "transcript_id": "t01",
+  "source_file": "t01.txt",
+  "domain": "rural healthcare",
+  "summary": "A dialysis nurse at a rural critical-access hospital describes her role and community.",
+  "identifiers": [
+    { "text": "Pinedale", "type": "LOCATION", "category": "direct" },
+    { "text": "March 2019", "type": "DATE", "category": "direct" },
+    { "text": "Weber State", "type": "ORG", "category": "direct" },
+    { "text": "Toa", "type": "NAME", "category": "direct" },
+    { "text": "Forest Service", "type": "ORG", "category": "direct" },
+    { "text": "Salt Lake", "type": "LOCATION", "category": "direct" },
+    { "text": "801-555-0142", "type": "PHONE", "category": "direct" },
+    { "text": "m.faleolo@example.com", "type": "EMAIL", "category": "direct" },
+    { "text": "Deb Karsten", "type": "NAME", "category": "direct" },
+    { "text": "Sublette County Medical Center", "type": "ORG", "category": "direct" },
+    { "text": "34", "type": "AGE", "category": "indirect", "combo_group": 1 },
+    { "text": "the only dialysis nurse", "type": "OCCUPATION", "category": "indirect", "combo_group": 1 },
+    { "text": "town of maybe four thousand people", "type": "LOCATION_SIZE", "category": "indirect", "combo_group": 1 },
+    { "text": "Samoan", "type": "ETHNICITY", "category": "indirect", "combo_group": 1 },
+    { "text": "the only person in the county who can run the dialysis machine", "type": "OCCUPATION", "category": "indirect", "combo_group": 1 }
+  ],
+  "combinations": [
+    { "group": 1, "why_reidentifying": "A 34-year-old Samoan woman who is the sole dialysis nurse in a ~4,000-person town is uniquely identifiable even with her name removed." }
+  ]
+}

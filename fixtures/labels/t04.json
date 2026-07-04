@@ -1,0 +1,23 @@
+{
+  "transcript_id": "t04",
+  "source_file": "t04.txt",
+  "domain": "small-town LGBTQ advocacy",
+  "summary": "A trans middle-school teacher who runs the county's only LGBTQ youth group describes visibility and safety.",
+  "identifiers": [
+    { "text": "Sisters, Oregon", "type": "LOCATION", "category": "direct" },
+    { "text": "Methodist church", "type": "ORG", "category": "direct" },
+    { "text": "Devin Marsh", "type": "NAME", "category": "direct" },
+    { "text": "the Nugget", "type": "ORG", "category": "direct" },
+    { "text": "Ms. Okonkwo", "type": "NAME", "category": "direct" },
+    { "text": "2018-04471", "type": "ID", "category": "direct" },
+    { "text": "devin.marsh88@example.org", "type": "EMAIL", "category": "direct" },
+    { "text": "the only LGBTQ youth group in the county", "type": "OCCUPATION", "category": "indirect", "combo_group": 1 },
+    { "text": "29", "type": "AGE", "category": "indirect", "combo_group": 1 },
+    { "text": "two thousand seven hundred people", "type": "LOCATION_SIZE", "category": "indirect", "combo_group": 1 },
+    { "text": "the first openly trans person in the town's recorded history", "type": "LIFE_EVENT", "category": "indirect", "combo_group": 1 },
+    { "text": "teach seventh-grade science at the middle school", "type": "OCCUPATION", "category": "indirect", "combo_group": 1 }
+  ],
+  "combinations": [
+    { "group": 1, "why_reidentifying": "A 29-year-old, the first openly trans person in a town of 2,700 who is also the sole middle-school science teacher, is trivially identifiable." }
+  ]
+}

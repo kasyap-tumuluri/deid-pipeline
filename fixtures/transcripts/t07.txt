@@ -1,0 +1,13 @@
+Interview 07 — Startup layoff (synthetic; all identifiers fabricated)
+
+INTERVIEWER: Walk me through what happened with the layoff.
+
+PARTICIPANT: I was employee number seven at a startup called Nimbus Rail — we built autonomous freight couplers. I'm 38, and I'd been there since we incorporated back in 2014. When the acquisition fell through in November 2023, they cut the entire hardware team in a single Friday. My name is Rajiv Menon.
+
+INTERVIEWER: What made your situation unusual?
+
+PARTICIPANT: I'm probably the only person alive who holds the patent on our coupling mechanism — it's under my name, US Patent 11,234,912. So even 'anonymized,' I'm trivially findable. I'm also, as far as I know, the only Malayalam-speaking hardware engineer in Bend, Oregon, which is where we'd relocated the team.
+
+INTERVIEWER: What's next for you?
+
+PARTICIPANT: Consulting, for now. You can reach me at rajiv@example.com or 541-555-0163. I live just off Century Drive.

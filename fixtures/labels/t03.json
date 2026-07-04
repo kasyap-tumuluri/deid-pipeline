@@ -1,0 +1,27 @@
+{
+  "transcript_id": "t03",
+  "source_file": "t03.txt",
+  "domain": "refugee resettlement",
+  "summary": "A Karenni refugee recounts resettlement and work as a rare-language medical interpreter.",
+  "identifiers": [
+    { "text": "Portland", "type": "LOCATION", "category": "direct" },
+    { "text": "Kayah State", "type": "LOCATION", "category": "direct" },
+    { "text": "Myanmar", "type": "LOCATION", "category": "direct" },
+    { "text": "Mae La camp", "type": "LOCATION", "category": "direct" },
+    { "text": "IOM", "type": "ORG", "category": "direct" },
+    { "text": "Lutheran Community Services", "type": "ORG", "category": "direct" },
+    { "text": "SE Powell", "type": "ADDRESS", "category": "direct" },
+    { "text": "Rachel Adeyemi", "type": "NAME", "category": "direct" },
+    { "text": "4418 SE 92nd Avenue", "type": "ADDRESS", "category": "direct" },
+    { "text": "503-555-0177", "type": "PHONE", "category": "direct" },
+    { "text": "Karenni", "type": "ETHNICITY", "category": "indirect", "combo_group": 1 },
+    { "text": "22", "type": "AGE", "category": "indirect", "combo_group": 1 },
+    { "text": "one of maybe a dozen Karenni speakers in the whole metro area", "type": "ETHNICITY", "category": "indirect", "combo_group": 1 },
+    { "text": "the only certified Karenni-English medical interpreter at the county hospital", "type": "OCCUPATION", "category": "indirect", "combo_group": 1 },
+    { "text": "father had been a village medic — one of only two in a valley of a few hundred people", "type": "OCCUPATION", "category": "indirect", "combo_group": 2 }
+  ],
+  "combinations": [
+    { "group": 1, "why_reidentifying": "Karenni ethnicity + arrival age 22 + being the only certified Karenni-English medical interpreter in the area uniquely identifies him." },
+    { "group": 2, "why_reidentifying": "A father who was 1 of only 2 village medics in a valley of a few hundred people re-identifies the family." }
+  ]
+}

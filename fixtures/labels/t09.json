@@ -1,0 +1,24 @@
+{
+  "transcript_id": "t09",
+  "source_file": "t09.txt",
+  "domain": "family dairy",
+  "summary": "A fourth-generation dairyman runs the last dairy in the valley and belongs to a tiny congregation.",
+  "identifiers": [
+    { "text": "Hilmar", "type": "LOCATION", "category": "direct" },
+    { "text": "the Vanderveen dairy", "type": "ORG", "category": "direct" },
+    { "text": "Pieter Vanderveen", "type": "NAME", "category": "direct" },
+    { "text": "Holstein Association", "type": "ORG", "category": "direct" },
+    { "text": "Twin Oaks", "type": "ID", "category": "direct" },
+    { "text": "Klaas", "type": "NAME", "category": "direct" },
+    { "text": "209-555-0134", "type": "PHONE", "category": "direct" },
+    { "text": "12277 Lander Avenue", "type": "ADDRESS", "category": "direct" },
+    { "text": "Margriet", "type": "NAME", "category": "direct" },
+    { "text": "the last dairy still operating in the whole valley", "type": "OCCUPATION", "category": "indirect", "combo_group": 1 },
+    { "text": "fourth generation", "type": "LIFE_EVENT", "category": "indirect", "combo_group": 1 },
+    { "text": "61", "type": "AGE", "category": "indirect", "combo_group": 1 },
+    { "text": "one of only a handful of Dutch Reformed dairymen left in the area — the congregation has shrunk to about forty people", "type": "RELIGION", "category": "indirect", "combo_group": 1 }
+  ],
+  "combinations": [
+    { "group": 1, "why_reidentifying": "The sole remaining dairy in the valley + fourth-generation + age 61 + one of few Dutch Reformed dairymen (congregation ~40) uniquely identifies him." }
+  ]
+}

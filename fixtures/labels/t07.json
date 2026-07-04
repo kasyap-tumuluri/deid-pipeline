@@ -1,0 +1,24 @@
+{
+  "transcript_id": "t07",
+  "source_file": "t07.txt",
+  "domain": "startup layoff",
+  "summary": "A laid-off hardware engineer, sole patent-holder and rare-language speaker, notes he is trivially findable.",
+  "identifiers": [
+    { "text": "Nimbus Rail", "type": "ORG", "category": "direct" },
+    { "text": "November 2023", "type": "DATE", "category": "direct" },
+    { "text": "Rajiv Menon", "type": "NAME", "category": "direct" },
+    { "text": "US Patent 11,234,912", "type": "ID", "category": "direct" },
+    { "text": "Bend, Oregon", "type": "LOCATION", "category": "direct" },
+    { "text": "rajiv@example.com", "type": "EMAIL", "category": "direct" },
+    { "text": "541-555-0163", "type": "PHONE", "category": "direct" },
+    { "text": "Century Drive", "type": "ADDRESS", "category": "direct" },
+    { "text": "employee number seven at a startup", "type": "LIFE_EVENT", "category": "indirect", "combo_group": 1 },
+    { "text": "38", "type": "AGE", "category": "indirect", "combo_group": 1 },
+    { "text": "the only person alive who holds the patent on our coupling mechanism", "type": "LIFE_EVENT", "category": "indirect", "combo_group": 1 },
+    { "text": "the only Malayalam-speaking hardware engineer in Bend, Oregon", "type": "OCCUPATION", "category": "indirect", "combo_group": 2 }
+  ],
+  "combinations": [
+    { "group": 1, "why_reidentifying": "Employee #7 + age 38 + sole patent-holder at a named startup uniquely identifies him." },
+    { "group": 2, "why_reidentifying": "The only Malayalam-speaking hardware engineer in a specific named city is uniquely identifiable." }
+  ]
+}

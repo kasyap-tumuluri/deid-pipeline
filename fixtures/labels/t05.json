@@ -1,0 +1,23 @@
+{
+  "transcript_id": "t05",
+  "source_file": "t05.txt",
+  "domain": "rare-disease advocacy",
+  "summary": "A person with an extremely rare ALS variant and a former athletic record discusses re-identifiability.",
+  "identifiers": [
+    { "text": "Mayo Clinic", "type": "ORG", "category": "direct" },
+    { "text": "Rochester", "type": "LOCATION", "category": "direct" },
+    { "text": "spring of 2020", "type": "DATE", "category": "direct" },
+    { "text": "Dr. Priya Venkataraman", "type": "NAME", "category": "direct" },
+    { "text": "Hannah", "type": "NAME", "category": "direct" },
+    { "text": "3M", "type": "ORG", "category": "direct" },
+    { "text": "Northfield", "type": "LOCATION", "category": "direct" },
+    { "text": "507-555-0116", "type": "PHONE", "category": "direct" },
+    { "text": "a form of ALS that's incredibly rare — one of only about a dozen documented cases worldwide with my specific SOD1 variant", "type": "HEALTH_CONDITION", "category": "indirect", "combo_group": 1 },
+    { "text": "41", "type": "AGE", "category": "indirect", "combo_group": 1 },
+    { "text": "a competitive freediver — I held the state record for static apnea", "type": "LIFE_EVENT", "category": "indirect", "combo_group": 1 },
+    { "text": "a case study about me in a 2021 issue of a neurology journal", "type": "LIFE_EVENT", "category": "indirect", "combo_group": 1 }
+  ],
+  "combinations": [
+    { "group": 1, "why_reidentifying": "An extremely rare SOD1 ALS variant (~a dozen cases worldwide) + a former state static-apnea record + a published case study identify him to anyone in the field." }
+  ]
+}

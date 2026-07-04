@@ -1,0 +1,28 @@
+{
+  "transcript_id": "t08",
+  "source_file": "t08.txt",
+  "domain": "religious minority",
+  "summary": "A Zoroastrian priest describes an extremely small community and its institutions.",
+  "identifiers": [
+    { "text": "Chicago", "type": "LOCATION", "category": "direct" },
+    { "text": "Denver", "type": "LOCATION", "category": "direct" },
+    { "text": "Farhad Irani", "type": "NAME", "category": "direct" },
+    { "text": "Yazd", "type": "LOCATION", "category": "direct" },
+    { "text": "Grand Island", "type": "LOCATION", "category": "direct" },
+    { "text": "Cyrus Grill", "type": "ORG", "category": "direct" },
+    { "text": "Second Street", "type": "ADDRESS", "category": "direct" },
+    { "text": "Anahita", "type": "NAME", "category": "direct" },
+    { "text": "308-555-0121", "type": "PHONE", "category": "direct" },
+    { "text": "one of only three Zoroastrian families in the whole state of Nebraska", "type": "RELIGION", "category": "indirect", "combo_group": 1 },
+    { "text": "the only one between Chicago and Denver", "type": "LIFE_EVENT", "category": "indirect", "combo_group": 1 },
+    { "text": "52", "type": "AGE", "category": "indirect", "combo_group": 1 },
+    { "text": "I serve as the mobed, the priest, so if there's a wedding or a funeral anywhere in the region, it falls to me", "type": "OCCUPATION", "category": "indirect", "combo_group": 1 },
+    { "text": "the oldest continuously operating Persian restaurant in the state", "type": "LIFE_EVENT", "category": "indirect", "combo_group": 2 },
+    { "text": "the only child studying Avestan within a five-hundred-mile radius", "type": "OTHER_QUASI", "category": "indirect", "combo_group": 3 }
+  ],
+  "combinations": [
+    { "group": 1, "why_reidentifying": "One of 3 Zoroastrian families in the state + the region's only mobed + age 52 essentially names the priest." },
+    { "group": 2, "why_reidentifying": "The named oldest Persian restaurant in the state ties the family to a public business record." },
+    { "group": 3, "why_reidentifying": "The only child studying Avestan within a 500-mile radius re-identifies the daughter." }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "transcript_id": "t02",
+  "source_file": "t02.txt",
+  "domain": "language education",
+  "summary": "The sole Mandarin teacher in a small Missouri district reflects on immigrating and standing out.",
+  "identifiers": [
+    { "text": "Rolla Public Schools", "type": "ORG", "category": "direct" },
+    { "text": "Chengdu", "type": "LOCATION", "category": "direct" },
+    { "text": "Wei Chen", "type": "NAME", "category": "direct" },
+    { "text": "Missouri S&T", "type": "ORG", "category": "direct" },
+    { "text": "Oak Ridge Drive", "type": "ADDRESS", "category": "direct" },
+    { "text": "Gary Halloran", "type": "NAME", "category": "direct" },
+    { "text": "(573) 555-0189", "type": "PHONE", "category": "direct" },
+    { "text": "the only Mandarin teacher in the entire school district", "type": "OCCUPATION", "category": "indirect", "combo_group": 1 },
+    { "text": "47", "type": "AGE", "category": "indirect", "combo_group": 1 },
+    { "text": "the only person from mainland China living in the town", "type": "ETHNICITY", "category": "indirect", "combo_group": 1 },
+    { "text": "about eight thousand people", "type": "LOCATION_SIZE", "category": "indirect", "combo_group": 1 },
+    { "text": "a daughter who was the first deaf student the elementary school had ever enrolled", "type": "LIFE_EVENT", "category": "indirect", "combo_group": 2 }
+  ],
+  "combinations": [
+    { "group": 1, "why_reidentifying": "Only Mandarin teacher + only mainland-Chinese resident + age 47 in a town of ~8,000 uniquely identifies her." },
+    { "group": 2, "why_reidentifying": "The parent of the elementary school's first-ever deaf student is uniquely identifiable via enrollment records." }
+  ]
+}
