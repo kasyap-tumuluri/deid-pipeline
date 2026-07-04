@@ -1,0 +1,2 @@
+spacy>=3.7
+# model: en_core_web_lg  (install via: python -m spacy download en_core_web_lg)

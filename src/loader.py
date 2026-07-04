@@ -1,0 +1,41 @@
+"""Load synthetic transcripts and their ground-truth labels (fully local)."""
+from __future__ import annotations
+
+import glob
+import json
+import os
+from dataclasses import dataclass
+
+TRANSCRIPT_DIR = "fixtures/transcripts"
+LABEL_DIR = "fixtures/labels"
+
+
+@dataclass(frozen=True)
+class Identifier:
+    text: str
+    type: str
+    category: str  # "direct" | "indirect"
+
+
+@dataclass(frozen=True)
+class Transcript:
+    id: str
+    text: str
+    identifiers: tuple  # tuple[Identifier, ...]
+
+
+def load() -> list:
+    """Return the corpus as a list of frozen Transcript records."""
+    out = []
+    for label_file in sorted(glob.glob(os.path.join(LABEL_DIR, "*.json"))):
+        with open(label_file, encoding="utf-8") as fh:
+            data = json.load(fh)
+        path = os.path.join(TRANSCRIPT_DIR, data["source_file"])
+        with open(path, encoding="utf-8") as fh:
+            text = fh.read()
+        ids = tuple(
+            Identifier(i["text"], i["type"], i["category"])
+            for i in data["identifiers"]
+        )
+        out.append(Transcript(data["transcript_id"], text, ids))
+    return out
