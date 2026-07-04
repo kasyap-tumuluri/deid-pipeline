@@ -1,0 +1,19 @@
+{
+  "transcript_id": "t15",
+  "source_file": "t15.txt",
+  "domain": "small religious minority",
+  "summary": "Cantor of a tiny Coptic parish; some cues catchable (NORP 'Coptic', digit age, 'work as'), the uniqueness/role cues phrased obliquely.",
+  "identifiers": [
+    { "text": "Coptic", "type": "RELIGION", "category": "indirect", "combo_group": 1 },
+    { "text": "forty families", "type": "LOCATION_SIZE", "category": "indirect", "combo_group": 1 },
+    { "text": "came from Egypt", "type": "ETHNICITY", "category": "indirect", "combo_group": 1 },
+    { "text": "the cantor", "type": "OCCUPATION", "category": "indirect", "combo_group": 1 },
+    { "text": "west of the Mississippi", "type": "OTHER_QUASI", "category": "indirect", "combo_group": 1 },
+    { "text": "44", "type": "AGE", "category": "indirect", "combo_group": 2 },
+    { "text": "work as a dialysis tech", "type": "OCCUPATION", "category": "indirect", "combo_group": 2 }
+  ],
+  "combinations": [
+    { "group": 1, "why_reidentifying": "The cantor of a ~40-family Coptic parish (Egyptian-descended, one of very few west of the Mississippi) is uniquely identifiable; 'Coptic' is catchable via NORP, but the size, origin, role, and rarity cues are phrased without superlative markers." },
+    { "group": 2, "why_reidentifying": "44-year-old who works as a dialysis tech at the regional hospital — a mundane pair, but combined with the cantor role it pins the individual; the age and 'work as' phrasing are exactly what the rules can catch." }
+  ]
+}

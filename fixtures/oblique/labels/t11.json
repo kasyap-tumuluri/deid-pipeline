@@ -1,0 +1,19 @@
+{
+  "transcript_id": "t11",
+  "source_file": "t11.txt",
+  "domain": "adaptive sports coaching",
+  "summary": "Wheelchair-rugby coach in a small county; quasi-identifiers phrased obliquely (no rarity/superlative markers).",
+  "identifiers": [
+    { "text": "Pendleton", "type": "LOCATION", "category": "direct", "combo_group": 1 },
+    { "text": "coach wheelchair rugby", "type": "OCCUPATION", "category": "indirect", "combo_group": 1 },
+    { "text": "national development squad", "type": "OTHER_QUASI", "category": "indirect", "combo_group": 2 },
+    { "text": "Umatilla", "type": "ETHNICITY", "category": "indirect", "combo_group": 1 },
+    { "text": "nineteen", "type": "AGE", "category": "indirect", "combo_group": 2 },
+    { "text": "T6, complete", "type": "HEALTH_CONDITION", "category": "indirect", "combo_group": 2 },
+    { "text": "county this small", "type": "LOCATION_SIZE", "category": "indirect", "combo_group": 1 }
+  ],
+  "combinations": [
+    { "group": 1, "why_reidentifying": "The wheelchair-rugby coach on the reservation near Pendleton, in a county this small, is a unique person even without a name — but none of it is framed with 'only/first/sole' language." },
+    { "group": 2, "why_reidentifying": "Injured at nineteen in a rodeo, T6 complete spinal injury, ex national development squad — a specific life history that re-identifies, stated as plain narrative." }
+  ]
+}

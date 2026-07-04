@@ -138,3 +138,62 @@ for a human-in-the-loop reviewer; recall is the gating metric and it holds.
   under-represents — that is the next thing to test (harder corpus with obliquely
   phrased indirect identifiers), and the reason the tool must ship as a
   human-in-the-loop assistant, never an autonomous scrubber.
+
+## Stage 2b — Indirect detection on the OBLIQUE corpus (COMPLETE) ← the external-validity test
+Stage 2/3 flagged rarity-framing dependence as the primary threat to external
+validity and named the follow-up: a harder corpus with obliquely-phrased indirect
+identifiers. This is that test. **Same detectors, same scorer** (`src/run_stage2b.py`),
+new corpus: `fixtures/oblique/` (t11–t15, 5 transcripts, 29 indirect + 2 direct
+identifiers) where the re-identifying combinations are stated as plain narrative —
+**no "the only / one of only / the first" markers**. See `docs/indirect_detection.md`.
+
+The corpus is deliberately **fair, not rigged to fail**: it includes a realistic
+minority of cues the rules legitimately catch (digit ages `58`/`44`, `work as a
+farrier`/`work as a dialysis tech`, `fourth generation`, NORP `Coptic`) alongside
+the obliquely-phrased majority. An integrity guard in the runner asserts every gold
+span is an exact substring of its transcript before scoring, so no label can
+masquerade as a detector miss.
+
+- **RECALL: 20.7% (6/29)  → NO** (below the 40% floor).
+- **PRECISION: 85.7% (6/7)** — high, but precision is not the gating metric.
+- Per-type recall: GENERATION 1/1, RELIGION 1/1, AGE 2/6 (33%), OCCUPATION 2/7 (29%),
+  ETHNICITY 0/3, HEALTH_CONDITION 0/3, LOCATION_SIZE 0/2, OTHER_QUASI 0/5, LIFE_EVENT 0/1.
+
+**What the 6 hits were:** exactly the cues built to be catchable — `58` and `44`
+(digit-age frames), `work as a farrier` / `work as a dialysis tech` (role frames),
+`fourth generation` (generation rule), `Coptic` (NORP). **Every quasi-identifier
+carried by plain narrative was missed:** spelled-out ages (`nineteen`, `seven`, `late
+twenties`), oblique roles (`the cantor`, `coach wheelchair rugby`, `lion dance
+troupe`, `the person the temple calls`), origin-as-narrative ethnicities (`came over
+from Vietnam`, `came from Egypt`), narrative small-populations (`county this small`,
+`forty families`), health conditions (`long QT`, `T6, complete`), and unique life
+events / rarity-without-keyword (`a few dozen of us on the whole planet`, `a variant
+they'd only seen in a couple of other families`, `testified at a state hearing on
+genetic-privacy protections`). One FP: NORP `Vietnamese` (correct ethnicity flag, but
+not a labelled gold span here).
+
+### Read: this is the honest field ceiling, and it is a NO
+- **Stage 2 = 97.9%, Stage 2b = 20.7% — same code, same reviewer standard.** The
+  ~77-point gap *is* the rarity-framing dependence, quantified. The 97.9% measured how
+  well the rules exploit gift-wrapped phrasing; the 20.7% measures what survives when
+  the phrasing is realistic. Field recall on indirect identifiers sits at the low end,
+  not the high end.
+- **A rules-only local pipeline collapses on oblique quasi-identifiers.** It degrades
+  to a keyword-and-NORP spotter: it catches digit ages, explicit "work as" frames, and
+  whatever spaCy NORP happens to know — and misses the actual re-identifying *content*
+  (unique roles, life histories, small-community math) whenever it isn't announced with
+  a superlative. Missing these is the dangerous failure mode (false confidence) that
+  CLAUDE.md warns against.
+
+### What this does and does NOT change
+- It does **not** overturn Stage 2/3's narrow finding: on explicitly-framed identifiers
+  a local approach clears the bar. That YES stands **for that corpus**.
+- It **does** answer the feasibility question the project actually exists to settle —
+  *can a local approach catch indirect identifiers as phrased in real transcripts?* On
+  the oblique corpus, **simple rules alone say NO (20.7% < 40%).** Per CLAUDE.md this is
+  the MAYBE/NO boundary: continue **only if a clear improvement path exists**. The
+  obvious next lever is a genuinely-offline local LLM (still no cloud, per the ABSOLUTE
+  RULE) evaluated on this same oblique corpus — that is the make-or-break experiment the
+  rules-only result now motivates. Until that clears ≥70% here, the wedge is not proven
+  for field use, and the honest headline is: **rules-only local de-id is a name-and-
+  keyword assistant, not an indirect-identifier safety net.**

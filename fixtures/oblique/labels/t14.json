@@ -1,0 +1,18 @@
+{
+  "transcript_id": "t14",
+  "source_file": "t14.txt",
+  "domain": "rare genetic diagnosis",
+  "summary": "Person with an ultra-rare inherited cardiac variant; strongly re-identifying health details carry no rarity keyword the rules fire on.",
+  "identifiers": [
+    { "text": "Rochester", "type": "LOCATION", "category": "direct", "combo_group": 1 },
+    { "text": "late twenties", "type": "AGE", "category": "indirect", "combo_group": 1 },
+    { "text": "long QT", "type": "HEALTH_CONDITION", "category": "indirect", "combo_group": 1 },
+    { "text": "a variant they'd only seen in a couple of other families", "type": "HEALTH_CONDITION", "category": "indirect", "combo_group": 1 },
+    { "text": "a few dozen of us on the whole planet", "type": "OTHER_QUASI", "category": "indirect", "combo_group": 1 },
+    { "text": "testified at a state hearing on genetic-privacy protections", "type": "LIFE_EVENT", "category": "indirect", "combo_group": 2 }
+  ],
+  "combinations": [
+    { "group": 1, "why_reidentifying": "An ultra-rare long-QT variant shared by a few dozen people worldwide, traced to one Norwegian valley, studied at the Rochester clinic — extremely re-identifying, but stated as 'they'd only seen it in a couple of families', which lacks the 'the only / one of only' pattern the rules match." },
+    { "group": 2, "why_reidentifying": "Publicly testified at a named-type state hearing on genetic privacy — a unique public event with no rarity marker." }
+  ]
+}

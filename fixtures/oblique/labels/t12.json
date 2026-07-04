@@ -1,0 +1,17 @@
+{
+  "transcript_id": "t12",
+  "source_file": "t12.txt",
+  "domain": "immigrant family restaurant",
+  "summary": "Vietnamese restaurant owner/chef and community figure; uniqueness expressed narratively, not with rarity keywords.",
+  "identifiers": [
+    { "text": "came over from Vietnam", "type": "ETHNICITY", "category": "indirect", "combo_group": 1 },
+    { "text": "seven", "type": "AGE", "category": "indirect", "combo_group": 1 },
+    { "text": "the pho place people drive in from three counties over", "type": "OTHER_QUASI", "category": "indirect", "combo_group": 1 },
+    { "text": "lion dance troupe", "type": "OCCUPATION", "category": "indirect", "combo_group": 2 },
+    { "text": "the person the temple calls", "type": "OCCUPATION", "category": "indirect", "combo_group": 2 }
+  ],
+  "combinations": [
+    { "group": 1, "why_reidentifying": "The child immigrant from Vietnam who now runs the region's pho restaurant people drive counties for — a unique person, but phrased as 'the pho place people drive in for' rather than 'the only'." },
+    { "group": 2, "why_reidentifying": "Also runs the lion dance troupe and is the temple's go-to translator; overlapping community roles that pin identity without any rarity marker." }
+  ]
+}

@@ -74,3 +74,28 @@ anywhere in the transcript.
 Each transcript deliberately mixes easy direct identifiers with genuinely
 re-identifying indirect combinations so Stage 1 (direct) and Stage 2 (indirect) can be
 scored separately.
+
+## Oblique corpus (Stage 2b — external-validity test)
+A second, harder corpus that phrases indirect identifiers as **plain narrative, with
+no rarity/superlative markers** ("the only", "one of only", "the first"). Same schema,
+same synthetic conventions. It exists to measure the honest field ceiling that the
+Stage 2 (t01–t10) corpus — which gift-wraps nearly every quasi-identifier in rarity
+language — cannot. Scored by `src/run_stage2b.py`; results in `FINDINGS.md` (Stage 2b).
+
+- Transcripts: `fixtures/oblique/transcripts/t11.txt` … `t15.txt`
+- Labels: `fixtures/oblique/labels/t11.json` … `t15.json`
+
+**Fair, not rigged-to-fail:** each transcript includes a realistic minority of cues the
+rules legitimately catch (a digit age, a `work as …` role frame, `fourth generation`,
+a NORP ethnicity/religion) so the resulting recall reflects a real mix, not a strawman.
+
+| ID | Domain | Direct | Indirect | Re-identifying hook (phrased obliquely) |
+|----|--------|:------:|:--------:|------------------------------------------|
+| t11 | adaptive sports coaching | 1 | 6 | wheelchair-rugby coach, Umatilla, injured at nineteen (T6), ex national dev squad, "county this small" |
+| t12 | immigrant family restaurant | 0 | 5 | came from Vietnam at seven, runs "the pho place people drive counties for", lion-dance troupe, temple's translator |
+| t13 | rural trade / farrier | 0 | 6 | 58yo fourth-generation farrier, apprenticed at 16, county mounted posse, judges draft-horse pulls |
+| t14 | rare genetic diagnosis | 1 | 5 | late-twenties long-QT variant "seen in a couple of families", "a few dozen of us on the planet", testified at a genetic-privacy hearing |
+| t15 | small religious minority | 0 | 7 | 44yo cantor of a ~40-family Coptic parish "west of the Mississippi", came from Egypt, dialysis tech |
+
+**Totals: 2 direct + 29 indirect** across 5 transcripts. Every `text` value is verified
+as an exact substring of its transcript (the runner asserts this before scoring).

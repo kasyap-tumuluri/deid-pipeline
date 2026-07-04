@@ -24,13 +24,18 @@ class Transcript:
     identifiers: tuple  # tuple[Identifier, ...]
 
 
-def load() -> list:
-    """Return the corpus as a list of frozen Transcript records."""
+def load(transcript_dir: str = TRANSCRIPT_DIR, label_dir: str = LABEL_DIR) -> list:
+    """Return the corpus as a list of frozen Transcript records.
+
+    Defaults load the primary Stage 0-3 corpus. Pass alternate dirs to score a
+    different fixture set (e.g. the Stage 2b oblique corpus) with the same
+    detectors and scorer.
+    """
     out = []
-    for label_file in sorted(glob.glob(os.path.join(LABEL_DIR, "*.json"))):
+    for label_file in sorted(glob.glob(os.path.join(label_dir, "*.json"))):
         with open(label_file, encoding="utf-8") as fh:
             data = json.load(fh)
-        path = os.path.join(TRANSCRIPT_DIR, data["source_file"])
+        path = os.path.join(transcript_dir, data["source_file"])
         with open(path, encoding="utf-8") as fh:
             text = fh.read()
         ids = tuple(

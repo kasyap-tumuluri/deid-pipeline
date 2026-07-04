@@ -1,0 +1,18 @@
+{
+  "transcript_id": "t13",
+  "source_file": "t13.txt",
+  "domain": "rural trade / occupation",
+  "summary": "Full-time farrier and mounted-posse volunteer; mixes rarity-free quasi-identifiers with a few the rules legitimately still catch (digit age, 'work as', generation).",
+  "identifiers": [
+    { "text": "58", "type": "AGE", "category": "indirect", "combo_group": 1 },
+    { "text": "work as a farrier", "type": "OCCUPATION", "category": "indirect", "combo_group": 1 },
+    { "text": "fourth generation", "type": "GENERATION", "category": "indirect", "combo_group": 1 },
+    { "text": "16", "type": "AGE", "category": "indirect", "combo_group": 1 },
+    { "text": "county mounted posse", "type": "OTHER_QUASI", "category": "indirect", "combo_group": 2 },
+    { "text": "judge draft-horse pulls", "type": "OCCUPATION", "category": "indirect", "combo_group": 2 }
+  ],
+  "combinations": [
+    { "group": 1, "why_reidentifying": "A 58-year-old fourth-generation full-time farrier covering a specific valley is nearly unique; some cues (age 58, 'work as a farrier', 'fourth generation') are exactly what the rules can catch, others ('apprenticed at 16') are not." },
+    { "group": 2, "why_reidentifying": "Also on the county mounted search-and-rescue posse and judges draft-horse pulls regionally — extra roles that narrow identity, phrased without rarity language." }
+  ]
+}

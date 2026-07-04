@@ -34,9 +34,13 @@ Predicted `type` is for reporting only — recall matching is type-agnostic.
 
 ## How to run it
 ```bash
-.venv/bin/python src/run_stage2.py      # prints report, writes output/stage2_results.json
+.venv/bin/python src/run_stage2.py      # rarity-framed corpus  → output/stage2_results.json
+.venv/bin/python src/run_stage2b.py     # OBLIQUE corpus (t11-15) → output/stage2b_results.json
 .venv/bin/python -m pytest tests/       # unit tests for the pattern rules
 ```
+`run_stage2b.py` reuses the same detectors and scorer against `fixtures/oblique/`
+(via `loader.load(transcript_dir, label_dir)`), and asserts every gold span is an
+exact substring before scoring so a fixture typo can't be mistaken for a miss.
 
 ## Known limitations
 - **Rarity-framing dependence (main threat to external validity).** The rules
@@ -56,8 +60,21 @@ Predicted `type` is for reporting only — recall matching is type-agnostic.
   are doing the real work here.
 
 ## Accuracy / status
-Recall **97.9%** (46/47), precision **95.8%** (46/48) — **YES** (indirect recall
-≥70%). Per-type recall: AGE 10/10, OCCUPATION 12/12, LIFE_EVENT 10/11, ETHNICITY
-4/4, LOCATION_SIZE 4/4, HEALTH_CONDITION 2/2, RELIGION 2/2, OTHER_QUASI 2/2.
-Caveat: strong on a corpus whose indirect identifiers are mostly *explicitly*
-framed; obliquely-phrased quasi-identifiers are the residual risk. See `FINDINGS.md`.
+**Stage 2 (rarity-framed corpus, t01–t10):** recall **97.9%** (46/47), precision
+**95.8%** (46/48) — **YES** (≥70%). Per-type recall: AGE 10/10, OCCUPATION 12/12,
+LIFE_EVENT 10/11, ETHNICITY 4/4, LOCATION_SIZE 4/4, HEALTH_CONDITION 2/2, RELIGION
+2/2, OTHER_QUASI 2/2.
+
+**Stage 2b (OBLIQUE corpus, t11–t15 — the external-validity test):** recall **20.7%**
+(6/29), precision **85.7%** (6/7) — **NO** (below the 40% floor). Same code, realistic
+phrasing with no rarity markers. The only hits were the cues deliberately built to be
+catchable (digit ages `58`/`44`, `work as …` role frames, `fourth generation`, NORP
+`Coptic`); every quasi-identifier carried by plain narrative was missed.
+
+**The ~77-point Stage 2 → 2b drop is the rarity-framing dependence, quantified.** The
+97.9% is the *ceiling* on gift-wrapped phrasing; the 20.7% is the *floor* the rules hit
+when phrasing is field-representative. Read together, the honest status is: rules-only
+local detection is a name-and-keyword assistant, **not** an indirect-identifier safety
+net. Any real recall claim depends on a genuinely-offline local LLM clearing ≥70% on
+the *oblique* corpus — the make-or-break experiment this result motivates. See
+`FINDINGS.md` (Stage 2b).
