@@ -81,3 +81,60 @@ for a human-in-the-loop reviewer.
 caveat for Stage 3 / any real deployment: recall depends on explicit rarity framing;
 obliquely-phrased quasi-identifiers are the residual privacy risk and the reason the
 tool must stay a human-in-the-loop assistant, not an autonomous scrubber.
+
+## Stage 3 — Honest overall read (COMPLETE)
+Combined both detectors into one pipeline run (`src/run_stage3.py`) and scored
+the whole thing against all 129 gold identifiers. Overall scoring credits a
+highlight as correct if it overlaps **any** real identifier — the reviewer's test
+of "did it flag something worth looking at?". Per-category numbers use the
+unchanged Stage 1/2 scorer, so they reproduce those stages exactly. See
+`docs/scoring.md`.
+
+| Scope | Recall | Precision | Threshold | Verdict |
+|-------|:------:|:---------:|-----------|---------|
+| **Overall** (127/129) | **98.4%** | 88.2% (127/144) | — | — |
+| **Direct** (80/82) | 97.6% | 84.2% | ≥95% recall | **PASS** |
+| **Indirect** (46/47) | 97.9% | 95.8% | ≥70% recall | **YES** |
+
+**Two residual misses across the whole corpus:**
+- `t03` DIRECT LOCATION `"Mae La camp"` — foreign refugee-camp name, unknown to NER.
+- `t05` INDIRECT LIFE_EVENT `"a case study about me in a 2021 issue of a neurology
+  journal"` — genuinely re-identifying but carries **no rarity/superlative marker**,
+  so the rules have nothing to fire on.
+
+Both misses are the same shape seen per-stage: the tool fails on the *unframed* /
+*non-Western* long tail, exactly where a reviewer most needs help. (Note: the merge
+incidentally **recovered** `t09 "the Vanderveen dairy"` — a Stage-1 direct miss —
+because the noisy NORP detector overlapped "Vanderveen". That is why overall recall,
+127/129, is one higher than the per-category sum of 126. It is a lucky overlap of a
+noisy detector, not a robust catch; do not bank on it.)
+
+**17 overall false positives** = Stage 1's 15 + Stage 2's 2 (date-like phrases,
+acronyms, a bare state, a NORP language, one rarity clause on a duration). Low harm
+for a human-in-the-loop reviewer; recall is the gating metric and it holds.
+
+### Read this number honestly — the headline is favorable, not settled
+- **98.4% overall / 97.9% indirect is real on this corpus but should not be quoted
+  as "the tool works."** The single most important fact in this whole test: nearly
+  every planted indirect identifier is **explicitly rarity-framed** ("the only",
+  "one of only", "the first"), and the rules are built precisely to catch that
+  framing. The one unframed indirect identifier (`t05`) was missed. **Real interview
+  transcripts phrase quasi-identifiers far more obliquely**, so field recall on
+  indirect identifiers will be materially lower than 97.9%. Treat rarity-framing
+  dependence as the primary threat to external validity.
+- **The rarity rules, not spaCy NER, are the workhorse.** NORP is noisy and blind to
+  foreign ethnonyms (`Karenni`, `Dutch Reformed`); those scored as hits only because
+  a rarity clause happened to surround them. Strip the framing and they fall out.
+
+### FINAL VERDICT (against the fixed thresholds)
+- **Direct: PASS** (97.6% ≥ 95%). The easy part is genuinely viable locally.
+- **Indirect: YES on this corpus** (97.9% ≥ 70%) — achieved with **simple local
+  rules, no LLM, no cloud, no text leaving the machine**. The local wedge is *not
+  killed*; a fully-offline pipeline can catch the hard part **when identifiers are
+  explicitly framed**.
+- **The honest qualifier:** this is a YES for the feasibility question ("can local
+  do the hard part at all?"), **not** a claim of field-ready recall. The path to a
+  trustworthy product runs through the oblique/unframed quasi-identifiers this corpus
+  under-represents — that is the next thing to test (harder corpus with obliquely
+  phrased indirect identifiers), and the reason the tool must ship as a
+  human-in-the-loop assistant, never an autonomous scrubber.

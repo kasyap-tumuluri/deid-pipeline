@@ -29,6 +29,7 @@ class Miss:
     transcript_id: str
     text: str
     type: str
+    category: str = ""
 
 
 @dataclass(frozen=True)
@@ -45,8 +46,14 @@ class Result:
     fp: int = 0
     by_type_hit: dict = field(default_factory=dict)   # type -> hits
     by_type_total: dict = field(default_factory=dict)  # type -> gold count
+    by_cat_hit: dict = field(default_factory=dict)    # category -> hits
+    by_cat_total: dict = field(default_factory=dict)  # category -> gold count
     misses: list = field(default_factory=list)
     false_positives: list = field(default_factory=list)
+
+    def cat_recall(self, category: str) -> float:
+        d = self.by_cat_total.get(category, 0)
+        return self.by_cat_hit.get(category, 0) / d if d else 0.0
 
     @property
     def recall(self) -> float:
@@ -89,6 +96,46 @@ def score(transcripts, detect_fn, category: str) -> Result:
             elif any(overlaps(pr, r) for r in gold_ranges_any):
                 continue  # overlaps other-category gold: neither TP nor FP here
             else:
+                res.fp += 1
+                res.false_positives.append(FalsePositive(t.id, p.text, p.source))
+    return res
+
+
+def score_overall(transcripts, detect_fns) -> Result:
+    """Score the whole pipeline: all detectors merged, all gold (both categories).
+
+    This is the Stage 3 "honest overall read". A merged prediction is a true
+    positive if it overlaps ANY gold identifier (direct OR indirect) — the way a
+    human-in-the-loop reviewer judges a highlight: did it flag something real to
+    look at? Recall is tracked per gold identifier and broken out by category and
+    type. Scoring conventions match `score()` so the per-category numbers stay
+    comparable to Stages 1 and 2.
+    """
+    res = Result()
+    for t in transcripts:
+        gold = t.identifiers
+        gold_ranges = [r for i in gold for r in occurrences(t.text, i.text)]
+        preds = [p for fn in detect_fns for p in fn(t.text)]
+
+        # Recall: each gold identifier is a hit if any merged prediction overlaps it.
+        for i in gold:
+            ranges = occurrences(t.text, i.text)
+            hit = any(overlaps((p.start, p.end), r) for p in preds for r in ranges)
+            res.by_type_total[i.type] = res.by_type_total.get(i.type, 0) + 1
+            res.by_cat_total[i.category] = res.by_cat_total.get(i.category, 0) + 1
+            if hit:
+                res.tp += 1
+                res.by_type_hit[i.type] = res.by_type_hit.get(i.type, 0) + 1
+                res.by_cat_hit[i.category] = res.by_cat_hit.get(i.category, 0) + 1
+            else:
+                res.fn += 1
+                res.misses.append(Miss(t.id, i.text, i.type, i.category))
+
+        # Precision: a merged prediction overlapping no gold of any category is a
+        # false positive.
+        for p in preds:
+            pr = (p.start, p.end)
+            if not any(overlaps(pr, r) for r in gold_ranges):
                 res.fp += 1
                 res.false_positives.append(FalsePositive(t.id, p.text, p.source))
     return res
