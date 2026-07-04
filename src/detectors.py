@@ -48,6 +48,14 @@ def _nlp():
     return _NLP
 
 
+def get_nlp():
+    """Public accessor for the shared, lazily-loaded offline spaCy pipeline.
+
+    Stage 2 reuses this so only one copy of en_core_web_lg is loaded per run.
+    """
+    return _nlp()
+
+
 @dataclass(frozen=True)
 class Span:
     start: int
