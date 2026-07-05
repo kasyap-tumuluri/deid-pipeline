@@ -1,6 +1,50 @@
+# Python
 .venv/
+venv/
+env/
 __pycache__/
 *.pyc
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# Run outputs (may echo transcript text back — keep local)
 output/*.json
 output/*.txt
 !output/.gitkeep
+
+# Secrets / credentials — NEVER commit
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+id_rsa*
+credentials.json
+secrets.*
+
+# Local model weights / caches (large, and not source)
+*.gguf
+*.bin
+*.safetensors
+*.pt
+*.onnx
+
+# Real / sensitive data — ONLY synthetic fixtures belong in this repo.
+# Drop any real transcripts under these paths so they can never be pushed.
+data/
+private/
+real/
+*.real.txt
+*.real.json
+
+# Logs & OS / editor junk
+*.log
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
