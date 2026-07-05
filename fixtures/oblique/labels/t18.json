@@ -1,0 +1,18 @@
+{
+  "transcript_id": "t18",
+  "source_file": "t18.txt",
+  "domain": "court interpreter / small language community",
+  "summary": "Hmong court interpreter for capital cases in a small clan community; mixes catchable cues ('work as', soft-rarity 'one of the few', NORP) with oblique ones (spelled age, narrative community size, a notorious trial).",
+  "identifiers": [
+    { "text": "work as a court interpreter", "type": "OCCUPATION", "category": "indirect", "combo_group": 1 },
+    { "text": "Hmong", "type": "ETHNICITY", "category": "indirect", "combo_group": 1 },
+    { "text": "one of the few the district court will call for a capital case", "type": "OTHER_QUASI", "category": "indirect", "combo_group": 1 },
+    { "text": "when I was eight", "type": "AGE", "category": "indirect", "combo_group": 2 },
+    { "text": "A few hundred families", "type": "LOCATION_SIZE", "category": "indirect", "combo_group": 2 },
+    { "text": "the interpreting for that murder trial a few years back", "type": "LIFE_EVENT", "category": "indirect", "combo_group": 2 }
+  ],
+  "combinations": [
+    { "group": 1, "why_reidentifying": "The Hmong court interpreter trusted with capital cases statewide is nearly unique; 'work as', the NORP ethnonym, and the soft-rarity 'one of the few' are the cues the rules can catch." },
+    { "group": 2, "why_reidentifying": "Child refugee (arrived at eight) in a two-clan community of a few hundred families who interpreted a notorious murder trial — strongly re-identifying, but spelled age, 'families' (not 'people'), and the event carry no rarity keyword." }
+  ]
+}

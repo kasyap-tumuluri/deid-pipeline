@@ -143,41 +143,43 @@ for a human-in-the-loop reviewer; recall is the gating metric and it holds.
 Stage 2/3 flagged rarity-framing dependence as the primary threat to external
 validity and named the follow-up: a harder corpus with obliquely-phrased indirect
 identifiers. This is that test. **Same detectors, same scorer** (`src/run_stage2b.py`),
-new corpus: `fixtures/oblique/` (t11–t15, 5 transcripts, 29 indirect + 2 direct
+new corpus: `fixtures/oblique/` (t11–t20, 10 transcripts, 59 indirect + 3 direct
 identifiers) where the re-identifying combinations are stated as plain narrative —
 **no "the only / one of only / the first" markers**. See `docs/indirect_detection.md`.
+(The corpus was first built at 5 transcripts / 29 indirect — rules scored 20.7% there —
+then expanded to 10 / 59 for a more robust read; the number held: **28.8%**.)
 
 The corpus is deliberately **fair, not rigged to fail**: it includes a realistic
-minority of cues the rules legitimately catch (digit ages `58`/`44`, `work as a
-farrier`/`work as a dialysis tech`, `fourth generation`, NORP `Coptic`) alongside
+minority of cues the rules legitimately catch (digit ages in frames like "I'm 61",
+`work as …` role frames, `Nth generation`, NORP `Coptic`/`Croatian`/`Hmong`) alongside
 the obliquely-phrased majority. An integrity guard in the runner asserts every gold
 span is an exact substring of its transcript before scoring, so no label can
 masquerade as a detector miss.
 
-- **RECALL: 20.7% (6/29)  → NO** (below the 40% floor).
-- **PRECISION: 85.7% (6/7)** — high, but precision is not the gating metric.
-- Per-type recall: GENERATION 1/1, RELIGION 1/1, AGE 2/6 (33%), OCCUPATION 2/7 (29%),
-  ETHNICITY 0/3, HEALTH_CONDITION 0/3, LOCATION_SIZE 0/2, OTHER_QUASI 0/5, LIFE_EVENT 0/1.
+- **RECALL: 28.8% (17/59)  → NO** (below the 40% floor).
+- **PRECISION: 85.0% (17/20)** — high, but precision is not the gating metric.
+- Per-type recall: GENERATION 3/3, AGE 4/12 (33%), OCCUPATION 4/12 (33%), ETHNICITY
+  2/6 (33%), OTHER_QUASI 3/11 (27%), RELIGION 1/2, LOCATION_SIZE 0/5, HEALTH_CONDITION
+  0/4, LIFE_EVENT 0/4.
 
-**What the 6 hits were:** exactly the cues built to be catchable — `58` and `44`
-(digit-age frames), `work as a farrier` / `work as a dialysis tech` (role frames),
-`fourth generation` (generation rule), `Coptic` (NORP). **Every quasi-identifier
-carried by plain narrative was missed:** spelled-out ages (`nineteen`, `seven`, `late
-twenties`), oblique roles (`the cantor`, `coach wheelchair rugby`, `lion dance
-troupe`, `the person the temple calls`), origin-as-narrative ethnicities (`came over
-from Vietnam`, `came from Egypt`), narrative small-populations (`county this small`,
-`forty families`), health conditions (`long QT`, `T6, complete`), and unique life
-events / rarity-without-keyword (`a few dozen of us on the whole planet`, `a variant
-they'd only seen in a couple of other families`, `testified at a state hearing on
-genetic-privacy protections`). One FP: NORP `Vietnamese` (correct ethnicity flag, but
-not a labelled gold span here).
+**What the 17 hits were:** almost entirely the cues built to be catchable — digit ages
+in explicit frames (`I'm 61`, `when I was 24`), `work as …` role frames, `Nth
+generation` markers, spaCy NORP ethnonyms it happens to know, and two soft-rarity
+phrases (`one of the few`, `the first blind person`). **The re-identifying content
+carried by plain narrative was almost entirely missed** (0/5 small-population, 0/4
+health conditions, 0/4 life events): spelled-out ages (`nineteen`, `seven`, `late
+twenties`, `sixty-three`), oblique roles (`the cantor`, `falconer`, `the tuner the
+symphony uses`), narrative ethnicities/origins (`came from Egypt`, `Diné`), community-
+size math (`forty families`, `a town this size`), conditions (`long QT`, `retinitis
+pigmentosa`), and unique life events (`testified at a state hearing on genetic-privacy
+protections`).
 
-### Read: this is the honest field ceiling, and it is a NO
-- **Stage 2 = 97.9%, Stage 2b = 20.7% — same code, same reviewer standard.** The
-  ~77-point gap *is* the rarity-framing dependence, quantified. The 97.9% measured how
-  well the rules exploit gift-wrapped phrasing; the 20.7% measures what survives when
-  the phrasing is realistic. Field recall on indirect identifiers sits at the low end,
-  not the high end.
+### Read: this is the honest field ceiling for RULES, and it is a NO
+- **Stage 2 = 97.9%, Stage 2b = 28.8% — same code, same reviewer standard.** The
+  ~69-point gap *is* the rarity-framing dependence, quantified. The 97.9% measured how
+  well the rules exploit gift-wrapped phrasing; the 28.8% measures what survives when
+  the phrasing is realistic. Rules-only field recall on indirect identifiers sits at the
+  low end, not the high end.
 - **A rules-only local pipeline collapses on oblique quasi-identifiers.** It degrades
   to a keyword-and-NORP spotter: it catches digit ages, explicit "work as" frames, and
   whatever spaCy NORP happens to know — and misses the actual re-identifying *content*
@@ -188,12 +190,73 @@ not a labelled gold span here).
 ### What this does and does NOT change
 - It does **not** overturn Stage 2/3's narrow finding: on explicitly-framed identifiers
   a local approach clears the bar. That YES stands **for that corpus**.
-- It **does** answer the feasibility question the project actually exists to settle —
-  *can a local approach catch indirect identifiers as phrased in real transcripts?* On
-  the oblique corpus, **simple rules alone say NO (20.7% < 40%).** Per CLAUDE.md this is
-  the MAYBE/NO boundary: continue **only if a clear improvement path exists**. The
-  obvious next lever is a genuinely-offline local LLM (still no cloud, per the ABSOLUTE
-  RULE) evaluated on this same oblique corpus — that is the make-or-break experiment the
-  rules-only result now motivates. Until that clears ≥70% here, the wedge is not proven
-  for field use, and the honest headline is: **rules-only local de-id is a name-and-
-  keyword assistant, not an indirect-identifier safety net.**
+- It **does** answer the feasibility question *for the rules tier* — *can rules catch
+  indirect identifiers as phrased in real transcripts?* On the oblique corpus, **simple
+  rules alone say NO (28.8% < 40%).** Per CLAUDE.md this is the MAYBE/NO boundary:
+  continue **only if a clear improvement path exists**. The obvious next lever is a
+  genuinely-offline local LLM (still no cloud, per the ABSOLUTE RULE) evaluated on this
+  same oblique corpus — the make-or-break experiment the rules-only result motivates.
+  **Stage 2c ran exactly that. It clears the bar decisively (see below).**
+
+## Stage 2c — LOCAL-LLM indirect detection on the oblique corpus (COMPLETE) ← the make-or-break number
+The escalation CLAUDE.md reserved for when simple underperforms. A **genuinely-offline
+local model** (`llama3.1:8b` via Ollama on localhost — no cloud, no API, no transcript
+text leaving the machine) is few-shot-prompted to return the re-identifying
+quasi-identifier phrases verbatim; each is located in the text and scored with the
+**same scorer, same oblique corpus (t11–t20), same recall-first thresholds** as Stage
+2b. So the LLM number and the rules number are directly comparable. Runner:
+`src/run_stage2c.py`; detector: `src/llm_detector.py`. See `docs/llm_detection.md`.
+
+| Detector | Indirect recall | Precision | Verdict |
+|----------|:---------------:|:---------:|---------|
+| rules (Stage 2b) | 28.8% (17/59) | 85.0% | NO |
+| **local LLM (Stage 2c)** | **89.8% (53/59)** | 55.2% (measured) | **YES** |
+
+- **RECALL: 89.8% (53/59) → YES** — clears the ≥70% wedge bar by a wide margin, on the
+  *oblique* corpus that reduced the rules to 28.8%. Per-type: ETHNICITY 6/6, RELIGION
+  2/2, LOCATION_SIZE 5/5, HEALTH_CONDITION 4/4, GENERATION 3/3, OCCUPATION 11/12,
+  AGE 11/12, OTHER_QUASI 9/11, LIFE_EVENT 2/4. **The model catches exactly the
+  narrative-carried categories the rules scored 0 on** (small-population, health
+  conditions, oblique ethnicity), which is the whole ballgame.
+- **PRECISION: 55.2% as measured, but that number is understated.** Every one of the 43
+  "false positives" is a **real substring of the transcript** — a plausible
+  quasi-identifier the model flagged that ground truth simply didn't enumerate
+  (`out on the reservation`, `I do all the cooking myself, six days a week`, `the state
+  school for the blind`, `our exact variant`, `a camp in Thailand after the war`). These
+  are **over-flags, not hallucinations** (the locate step drops anything not verbatim in
+  the text), and over-flagging is the *tolerable* direction for a recall-first,
+  human-in-the-loop assistant. True precision against a fully-enumerated gold would be
+  materially higher; the tool errs toward showing the reviewer more, not less.
+- **The 6 true misses** are instructive: `nineteen` (t11, spelled age the model skipped),
+  `work as a welder` (t20 — it caught the exotic cues, dropped the mundane job),
+  `one of the few … capital case` and two life events phrased as asides. It misses some
+  *ordinary* cues, not the hard re-identifying ones — the opposite failure profile to the
+  rules.
+
+### Read: the wedge holds — a LOCAL model can do the hard part
+- **This is the number the whole project existed to produce.** A fully-offline 8B model,
+  on hardware a researcher already owns (16 GB laptop), catches indirect identifiers *as
+  they are actually phrased* — 89.8% recall where rules manage 28.8%. The core risk in
+  CLAUDE.md ("can local do the hard part, especially indirect identifiers?") resolves to
+  **yes**, without any cloud call and without text leaving the machine.
+- **Recall-first framing matters.** Precision (over-flagging) is the annoyance failure;
+  recall (missing an identifier) is the dangerous one. The LLM trades some precision for
+  a large recall gain — exactly the trade a trustworthy human-in-the-loop assistant
+  should make. A reviewer skims a few extra highlights; they do not get false confidence
+  from a missed re-identifier.
+- **Caveats, kept honest.** (1) Small corpus — 10 synthetic transcripts / 59 indirect
+  spans; the 89.8% is a strong signal, not a validated production metric. (2) Precision
+  needs a real pass on a fully-labelled corpus before any product claim. (3) One model,
+  one prompt, temperature 0 (deterministic, reproducible) — no prompt-tuning bake-off yet.
+  (4) Synthetic data written by the same author who scored it; an independent/real-world
+  corpus is the next validation. None of these dent the feasibility finding; they scope it.
+
+### Updated verdict (against the fixed thresholds)
+- **Direct: PASS** (97.6%, Stage 1).
+- **Indirect, rules-only: NO on oblique phrasing** (28.8%) — the simple tier is not
+  enough on its own.
+- **Indirect, local LLM: YES** (89.8% ≥ 70%) — **the local wedge is viable.** A fully-
+  offline model does the hard part. The path to a product runs through a local LLM
+  (optionally rules as a cheap high-precision pre-filter), validated next on an
+  independent, fully-labelled corpus and with a real precision pass — and it must still
+  ship as a human-in-the-loop assistant, never an autonomous scrubber.

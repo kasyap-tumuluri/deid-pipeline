@@ -1,0 +1,19 @@
+{
+  "transcript_id": "t16",
+  "source_file": "t16.txt",
+  "domain": "commercial fishing / small port",
+  "summary": "Third-generation crab-boat fisherman in a small harbor; uniqueness carried by narrative (dwindling fleet, town-scale fame, a fatal accident) with a few catchable cues (digit age, generation, NORP ethnicity).",
+  "identifiers": [
+    { "text": "Garibaldi", "type": "LOCATION", "category": "direct", "combo_group": 1 },
+    { "text": "61", "type": "AGE", "category": "indirect", "combo_group": 1 },
+    { "text": "third generation", "type": "GENERATION", "category": "indirect", "combo_group": 1 },
+    { "text": "Croatian", "type": "ETHNICITY", "category": "indirect", "combo_group": 1 },
+    { "text": "one of a handful still setting pots commercially", "type": "OTHER_QUASI", "category": "indirect", "combo_group": 2 },
+    { "text": "lost my youngest crewman two winters ago when we rolled crossing the bar", "type": "LIFE_EVENT", "category": "indirect", "combo_group": 2 },
+    { "text": "a town this size", "type": "LOCATION_SIZE", "category": "indirect", "combo_group": 2 }
+  ],
+  "combinations": [
+    { "group": 1, "why_reidentifying": "A 61-year-old third-generation Croatian crab fisherman out of a named small port is nearly unique; age/generation/ethnicity are the catchable cues, but the identity really sits in the combination." },
+    { "group": 2, "why_reidentifying": "One of only a few boats still crabbing commercially, known town-wide, who lost a crewman in a named-circumstance drowning — strongly re-identifying, phrased as plain narrative with no rarity keyword ('one of a handful', 'a town this size')." }
+  ]
+}

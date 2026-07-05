@@ -1,0 +1,18 @@
+{
+  "transcript_id": "t17",
+  "source_file": "t17.txt",
+  "domain": "falconry / rare rural occupation",
+  "summary": "Master falconer doing bird abatement; an intrinsically rare occupation plus community roles, phrased entirely without rarity markers (deliberately hard — near-zero catchable cues).",
+  "identifiers": [
+    { "text": "falconer", "type": "OCCUPATION", "category": "indirect", "combo_group": 1 },
+    { "text": "apprenticed at fourteen", "type": "AGE", "category": "indirect", "combo_group": 1 },
+    { "text": "in my late forties", "type": "AGE", "category": "indirect", "combo_group": 1 },
+    { "text": "make my living flying hawks for hire", "type": "OCCUPATION", "category": "indirect", "combo_group": 2 },
+    { "text": "the person the county calls when a protected raptor turns up tangled in something", "type": "OTHER_QUASI", "category": "indirect", "combo_group": 2 },
+    { "text": "Diné", "type": "ETHNICITY", "category": "indirect", "combo_group": 1 }
+  ],
+  "combinations": [
+    { "group": 1, "why_reidentifying": "A late-forties master falconer (an occupation so rare the whole state fits in one room), married to a Diné partner, is uniquely identifiable — but 'falconer', the spelled age, and the ethnonym carry no rarity keyword the rules fire on." },
+    { "group": 2, "why_reidentifying": "Earns a living doing bird abatement and is the county's go-to for tangled raptors — occupation-plus-role cues stated as plain narrative, not 'the only'." }
+  ]
+}

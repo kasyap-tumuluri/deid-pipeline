@@ -1,0 +1,18 @@
+{
+  "transcript_id": "t19",
+  "source_file": "t19.txt",
+  "domain": "blind piano tuner",
+  "summary": "Blind concert piano tuner covering half a state; disability + rare regional role, mostly oblique with two catchable cues (generation, soft-rarity 'the first').",
+  "identifiers": [
+    { "text": "retinitis pigmentosa", "type": "HEALTH_CONDITION", "category": "indirect", "combo_group": 1 },
+    { "text": "sixty-three", "type": "AGE", "category": "indirect", "combo_group": 1 },
+    { "text": "the tuner the symphony uses", "type": "OCCUPATION", "category": "indirect", "combo_group": 2 },
+    { "text": "I tune the concert hall's Steinway", "type": "OTHER_QUASI", "category": "indirect", "combo_group": 2 },
+    { "text": "second generation", "type": "GENERATION", "category": "indirect", "combo_group": 1 },
+    { "text": "the first blind person my county ever sent to that school", "type": "OTHER_QUASI", "category": "indirect", "combo_group": 1 }
+  ],
+  "combinations": [
+    { "group": 1, "why_reidentifying": "A blind piano tuner with a hereditary eye condition, second generation into the trade and the first from his county at the blind school — uniquely identifiable; only the generation and soft-rarity 'the first' cues are catchable, the condition and spelled age are not." },
+    { "group": 2, "why_reidentifying": "The regional symphony's tuner who services the concert hall's Steinway — a role held by essentially one person, phrased with no rarity marker." }
+  ]
+}

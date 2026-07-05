@@ -65,16 +65,20 @@ exact substring before scoring so a fixture typo can't be mistaken for a miss.
 LIFE_EVENT 10/11, ETHNICITY 4/4, LOCATION_SIZE 4/4, HEALTH_CONDITION 2/2, RELIGION
 2/2, OTHER_QUASI 2/2.
 
-**Stage 2b (OBLIQUE corpus, t11–t15 — the external-validity test):** recall **20.7%**
-(6/29), precision **85.7%** (6/7) — **NO** (below the 40% floor). Same code, realistic
-phrasing with no rarity markers. The only hits were the cues deliberately built to be
-catchable (digit ages `58`/`44`, `work as …` role frames, `fourth generation`, NORP
-`Coptic`); every quasi-identifier carried by plain narrative was missed.
+**Stage 2b (OBLIQUE corpus, t11–t20 — the external-validity test):** recall **28.8%**
+(17/59), precision **85.0%** (17/20) — **NO** (below the 40% floor). Same code, realistic
+phrasing with no rarity markers. The hits were almost all the cues deliberately built to
+be catchable (digit ages in frames, `work as …` role frames, `Nth generation`, NORP
+ethnonyms, two soft-rarity phrases); the narrative-carried content (0/5 small-population,
+0/4 health conditions, 0/4 life events) was missed.
 
-**The ~77-point Stage 2 → 2b drop is the rarity-framing dependence, quantified.** The
-97.9% is the *ceiling* on gift-wrapped phrasing; the 20.7% is the *floor* the rules hit
-when phrasing is field-representative. Read together, the honest status is: rules-only
-local detection is a name-and-keyword assistant, **not** an indirect-identifier safety
-net. Any real recall claim depends on a genuinely-offline local LLM clearing ≥70% on
-the *oblique* corpus — the make-or-break experiment this result motivates. See
-`FINDINGS.md` (Stage 2b).
+**The ~69-point Stage 2 → 2b drop is the rarity-framing dependence, quantified.** The
+97.9% is the *ceiling* on gift-wrapped phrasing; the 28.8% is the *floor* the rules hit
+when phrasing is field-representative. Rules-only local detection is a name-and-keyword
+assistant, **not** an indirect-identifier safety net.
+
+**Stage 2c resolves it: a local LLM does clear the bar.** Escalating (per CLAUDE.md)
+to a genuinely-offline `llama3.1:8b` on the *same* oblique corpus reaches **89.8%**
+recall (53/59) — **YES**, vs the rules' 28.8%. The local wedge holds; the model catches
+the narrative-carried categories the rules scored 0 on. See `docs/llm_detection.md` and
+`FINDINGS.md` (Stage 2b + 2c).

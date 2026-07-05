@@ -82,12 +82,14 @@ same synthetic conventions. It exists to measure the honest field ceiling that t
 Stage 2 (t01–t10) corpus — which gift-wraps nearly every quasi-identifier in rarity
 language — cannot. Scored by `src/run_stage2b.py`; results in `FINDINGS.md` (Stage 2b).
 
-- Transcripts: `fixtures/oblique/transcripts/t11.txt` … `t15.txt`
-- Labels: `fixtures/oblique/labels/t11.json` … `t15.json`
+- Transcripts: `fixtures/oblique/transcripts/t11.txt` … `t20.txt`
+- Labels: `fixtures/oblique/labels/t11.json` … `t20.json`
 
 **Fair, not rigged-to-fail:** each transcript includes a realistic minority of cues the
-rules legitimately catch (a digit age, a `work as …` role frame, `fourth generation`,
-a NORP ethnicity/religion) so the resulting recall reflects a real mix, not a strawman.
+rules legitimately catch (a digit age in a frame, a `work as …` role frame, `Nth
+generation`, a NORP ethnicity/religion) so the resulting recall reflects a real mix, not
+a strawman. The corpus was built in two passes: t11–t15 first (5 transcripts, rules
+20.7%), then t16–t20 added for a more robust read (10 transcripts, rules held at 28.8%).
 
 | ID | Domain | Direct | Indirect | Re-identifying hook (phrased obliquely) |
 |----|--------|:------:|:--------:|------------------------------------------|
@@ -96,6 +98,11 @@ a NORP ethnicity/religion) so the resulting recall reflects a real mix, not a st
 | t13 | rural trade / farrier | 0 | 6 | 58yo fourth-generation farrier, apprenticed at 16, county mounted posse, judges draft-horse pulls |
 | t14 | rare genetic diagnosis | 1 | 5 | late-twenties long-QT variant "seen in a couple of families", "a few dozen of us on the planet", testified at a genetic-privacy hearing |
 | t15 | small religious minority | 0 | 7 | 44yo cantor of a ~40-family Coptic parish "west of the Mississippi", came from Egypt, dialysis tech |
+| t16 | commercial fishing / small port | 1 | 6 | 61yo third-generation Croatian crab fisherman (Garibaldi), dwindling fleet, crewman lost crossing the bar |
+| t17 | falconry / rare occupation | 0 | 6 | late-forties master falconer + bird-abatement, Diné spouse, "county's go-to for tangled raptors" |
+| t18 | court interpreter / small language community | 0 | 6 | Hmong capital-case court interpreter, arrived at eight, "few hundred families", notorious murder trial |
+| t19 | blind piano tuner | 0 | 6 | blind (retinitis pigmentosa) concert tuner, second generation, "the tuner the symphony uses" |
+| t20 | Hutterite colony leaver | 0 | 6 | left a ~120-person Hutterite colony at 24, welder, rare Tyrolean German dialect, public talk |
 
-**Totals: 2 direct + 29 indirect** across 5 transcripts. Every `text` value is verified
+**Totals: 3 direct + 59 indirect** across 10 transcripts. Every `text` value is verified
 as an exact substring of its transcript (the runner asserts this before scoring).

@@ -1,0 +1,18 @@
+{
+  "transcript_id": "t20",
+  "source_file": "t20.txt",
+  "domain": "religious-communal minority / colony leaver",
+  "summary": "Person who left a Hutterite colony; religious-communal origin plus a rare life path, mixing catchable cues (NORP religion, digit age, 'work as') with oblique ones (narrative colony size, dialect, public talk).",
+  "identifiers": [
+    { "text": "Hutterite", "type": "RELIGION", "category": "indirect", "combo_group": 1 },
+    { "text": "About a hundred and twenty of us", "type": "LOCATION_SIZE", "category": "indirect", "combo_group": 1 },
+    { "text": "24", "type": "AGE", "category": "indirect", "combo_group": 1 },
+    { "text": "work as a welder", "type": "OCCUPATION", "category": "indirect", "combo_group": 2 },
+    { "text": "Tyrolean German", "type": "OTHER_QUASI", "category": "indirect", "combo_group": 1 },
+    { "text": "the local college had me speak to a sociology class about it", "type": "LIFE_EVENT", "category": "indirect", "combo_group": 2 }
+  ],
+  "combinations": [
+    { "group": 1, "why_reidentifying": "Someone raised Hutterite on a ~120-person colony who left at 24 and still speaks a rare Tyrolean German dialect is highly identifiable; 'Hutterite' (NORP), digit age, and 'work as' are catchable, but the colony size and dialect are phrased obliquely." },
+    { "group": 2, "why_reidentifying": "A colony-leaver now working as a welder in a named-scale city who spoke publicly about leaving — a rare life path pinned by the public talk, stated as plain narrative." }
+  ]
+}
