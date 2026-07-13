@@ -185,13 +185,6 @@
         "(573) 555-0189",
         "PHONE",
         "regex:PHONE"
-      ],
-      [
-        826,
-        834,
-        "555-0189",
-        "ID",
-        "regex:ID"
       ]
     ],
     "t03": [
@@ -271,6 +264,13 @@
         "Rachel Adeyemi",
         "NAME",
         "spacy:PERSON"
+      ],
+      [
+        732,
+        751,
+        "4418 SE 92nd Avenue",
+        "ADDRESS",
+        "regex:ADDRESS"
       ],
       [
         740,
@@ -536,6 +536,13 @@
         "Frank Delgado",
         "NAME",
         "spacy:PERSON"
+      ],
+      [
+        732,
+        739,
+        "44-2201",
+        "ID",
+        "regex:ID"
       ],
       [
         732,
@@ -813,6 +820,13 @@
         873,
         878,
         "12277",
+        "ADDRESS",
+        "regex:ADDRESS"
+      ],
+      [
+        873,
+        878,
+        "12277",
         "DATE",
         "spacy:DATE"
       ],
@@ -866,6 +880,13 @@
         "ACP",
         "ORG",
         "spacy:ORG"
+      ],
+      [
+        723,
+        730,
+        "ACP-778",
+        "ID",
+        "regex:ID"
       ],
       [
         723,
