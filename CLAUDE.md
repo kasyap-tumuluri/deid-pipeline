@@ -1,87 +1,83 @@
-# CLAUDE.md — Local De-Identification Feasibility Test
+# CLAUDE.md — External Validation (deid-validation)
 
 ## ⚠️ START-OF-SESSION PROTOCOL (do this first, every session)
-Before writing or changing any code in a new session, in this order:
+Before writing or changing any code:
 1. Read this entire `CLAUDE.md`.
-2. Read `FINDINGS.md` (the running log of accuracy results and failure cases).
-3. Read every file in `docs/`.
-4. Briefly state back to the user: the current stage, the last recorded accuracy numbers (recall/precision), and the next task. Do NOT start coding until you have done this.
+2. Read `VALIDATION_LOG.md` (the running log of external numbers + method decisions).
+3. Read `docs/SCHEMA_MAPPING.md` (the frozen label-class mapping).
+4. State back to the user: current layer, the last recorded external number, and the
+   next task. Do NOT start coding until you have done this.
 
-This project's core risk is scope drift, not technical difficulty. Referencing these docs at the start of every session is mandatory.
+## PURPOSE
+The feasibility test (repo `De-Identification-Tool`, tag `feasibility-v1`) is COMPLETE
+and passed: direct recall 97.6%, indirect recall 89.8% (local LLM, oblique corpus).
+That number was measured on a small SYNTHETIC corpus written and scored by one person.
+This repo exists to KILL THAT CAVEAT — to get external, someone-else-labeled recall
+numbers on data the author did not create.
 
-## PURPOSE (read every session)
-This is a feasibility test, NOT a product. It answers ONE question: Can a fully-local, offline NLP pipeline detect identifiers in interview-transcript text — especially INDIRECT / quasi-identifiers — accurately enough to be a trustworthy assistant, with NO cloud AI?
+This is still measurement, NOT product. No tool, no UI, no file handling yet. Those
+come only after external validation holds.
 
-The product wedge is "local/offline, so it works for IRB-restricted data that cannot be sent to cloud tools." That wedge only exists if a local model is good enough at the hard part (indirect identifiers). This test proves or kills that. Success = numbers (recall/precision). Not a UI, not a finished tool.
+## THE FROZEN PIPELINE (absolute integrity rule)
+The pipeline being validated is `feasibility-v1`, imported UNCHANGED. It is imported as
+a dependency / submodule, never copy-pasted. If a detector's code is edited during
+validation, the "unchanged pipeline" claim is void and the run is worthless.
 
-## KEY CONCEPTS
-- Direct identifiers: names, exact dates, phones, emails, addresses, org names, IDs. Standard NER catches most. EASY.
-- Indirect / quasi-identifiers: combinations that re-identify without a name, e.g. "a 34-year-old Samoan nurse in a town of 4,000." HARD. The test lives or dies here. Missing these is worse than useless (false confidence).
-- Human-in-the-loop: no tool is trusted to fully auto-scrub. The bar is "trustworthy ASSISTANT that catches enough — especially indirect identifiers — to speed up and improve manual review," NOT "perfect autonomous scrubber."
-- Recall is the critical metric. A MISSED identifier is a privacy failure (dangerous). A FALSE ALARM is annoyance. Judge on recall first, precision second.
+**DO NOT TUNE THE PIPELINE TO THE DATA.** A low score is a FINDING, not a bug. You may
+NOT add a regex, adjust a rule, or change a threshold to recover a miss on external
+data. If you notice a systematic miss, LOG IT in `VALIDATION_LOG.md` as a finding and
+STOP — do not fix it. Fixing is a later, separate, post-validation phase.
 
-## HARD CONSTRAINTS
-IN SCOPE: synthetic interview-transcript excerpts with planted identifiers (known ground truth); a fully-LOCAL detection pipeline (local NER + local rules/model for indirect identifiers); measurement of recall and precision, reported separately for DIRECT vs INDIRECT.
+## ABSOLUTE RULE (never changes)
+No transcript/text ever leaves the machine. No cloud API, no hosted inference, no
+telemetry. This is not a test constraint; it is the product's reason to exist. Public
+datasets are downloaded once (data at rest); their text is never sent anywhere during
+scoring.
 
-OUT OF SCOPE — do NOT build, even if asked mid-session: any cloud API or cloud model call (VOIDS the test); a GUI / web app; a redaction/replacement UX; file-format handling (.docx, PDF); an audit-trail/IRB-report feature; batch processing; using REAL sensitive transcripts (synthetic only); performance/speed optimisation; packaging/distribution.
+## LAYER 1 — Ready datasets (direct / general PII) ← CURRENT
+Datasets: `ai4privacy/pii-masking-200k`, `nvidia/Nemotron-PII`. These label DIRECT PII
+(names, emails, phones, addresses, IDs). They do NOT cover indirect/quasi-identifiers,
+so Layer 1 validates the DIRECT detector only — the part that was already strong. This
+is deliberate: it kills the authorship caveat for direct PII with external labels. It
+does NOT validate the indirect differentiator; that is Layer 2.
 
-If the user requests an out-of-scope feature mid-session, respond: "That's out of scope for the feasibility test — I'll note it in `docs/BACKLOG.md` for later," append it to `docs/BACKLOG.md`, and continue. The user has a documented pattern of expanding scope instead of shipping. Enforcing this is part of your job.
+Scope for Layer 1:
+- Run the DIRECT detector (`detect`, spaCy + regex) only. No LLM this layer.
+- Score with the frozen overlap-based scorer, unchanged.
 
-ABSOLUTE RULE: No text ever leaves the machine. No cloud model, no API call, no telemetry. If any step would send transcript text to a remote service, STOP and flag it.
+### Method rules (fixed BEFORE looking at any score)
+1. **Schema mapping is written first, in `docs/SCHEMA_MAPPING.md`, and committed
+   before scoring.** Every source label class maps to one of: a pipeline type, or
+   EXCLUDED (with a one-line justification). Classes that cannot occur in interview
+   transcripts (e.g. IBAN, credit card, username, job-title-as-PII) may be EXCLUDED,
+   but the decision is made and justified in writing BEFORE seeing its effect on recall.
+2. **Fixed sample, fixed seed, size chosen before running.** Draw a random sample
+   (seed recorded) of a size decided in advance. Do NOT run, peek, then extend the
+   sample. One draw.
+3. **Boundary handling via overlap, not exact match.** Source spans and pipeline spans
+   use different boundary conventions (titles, first/last split). The scorer is
+   overlap-based; verify on 10 hand-checked examples that mappings align before the
+   full run.
+4. **Report the number as-is.** Whatever comes out is the result. Domain shift
+   (business/structured PII vs spoken prose) is itself a finding, reported, not
+   corrected.
 
-## TECH STACK
-- Python.
-- Local NER: spaCy and/or Microsoft Presidio (both fully offline) for direct identifiers.
-- Indirect identifiers: start with the SIMPLEST approach (rules/patterns + demographic/occupation/location co-occurrence) before any local LLM. Any model used must be genuinely offline/local — no hosted inference.
-- One repo, run from the command line. No web framework.
+### Layer 1 checkpoint (STOP-AND-REPORT)
+Report: external direct recall + precision per dataset, per-type breakdown, the sample
+size + seed, the full exclude list, and the systematic miss patterns. No verdict-tuning.
 
-## DOCUMENTATION SYSTEM
-Documentation is written as each feature is built, never deferred. An undocumented feature is unfinished.
-- `docs/` — one markdown file per feature/module (e.g. `docs/direct_ner.md`, `docs/indirect_detection.md`, `docs/scoring.md`).
-- `FINDINGS.md` — running log of recall/precision and failure cases. THIS is the deliverable.
-- `docs/BACKLOG.md` — parked out-of-scope ideas.
-- `docs/TEST_DATA.md` — documents each synthetic transcript: what identifiers were planted (direct and indirect) so ground truth is auditable.
+## LAYER 2 — Real oral-history transcripts (indirect) — LATER, not now
+Hand-label real public oral histories (Baylor, NPS) to a fixed blind protocol, ideally
+a second labeler. Tests the LLM indirect detector on real interview phrasing. This is
+the differentiator. Do NOT start Layer 2 until Layer 1 is logged and checkpointed.
 
-Each feature doc MUST contain:
-    # <Feature Name>
-    ## What it does
-    ## How it works
-    ## How to run it
-    ## Known limitations
-    ## Accuracy / status
-Update the relevant doc in the SAME session a feature is built or changed.
+## OUT OF SCOPE (still forbidden this phase)
+Product work: file handling (.docx/PDF), redaction/replacement UX, IRB audit trail,
+packaging, batch tooling. PLANNED for after validation holds — logged, not built.
+Editing the frozen pipeline for any reason other than an import shim.
 
-## BUILD STAGES (each ends with a STOP-AND-REPORT checkpoint)
-
-### Stage 0 — Build the test set (Day 1)
-- Write 8–12 synthetic interview-transcript excerpts (a few paragraphs each), realistic interview style. Each MUST contain a known mix of direct identifiers (names, dates, places, orgs, contact info) AND indirect identifiers (occupation + demographic + small-location combos, rare-role mentions, unique life-event details that re-identify).
-- For each, hand-create a ground-truth label listing every identifier and its type. Document in `docs/TEST_DATA.md`.
-- Store transcripts in `fixtures/transcripts/`, labels in `fixtures/labels/`.
-- CHECKPOINT: show the user 2 sample transcripts + ground-truth labels; confirm the indirect identifiers are realistic and genuinely re-identifying before proceeding.
-
-### Stage 1 — Direct identifier detection (Day 2)
-- Run local NER (spaCy / Presidio) for direct identifiers. Score recall + precision on DIRECT only, vs ground truth.
-- Write `docs/direct_ner.md`; log numbers to `FINDINGS.md`.
-- CHECKPOINT: report direct recall/precision (expect high; if not, early warning).
-
-### Stage 2 — Indirect / quasi-identifier detection (Day 3–5) ← THE REAL TEST
-- Detect indirect identifiers locally. Start simple (occupation + demographic + small-place co-occurrence; rare-attribute flags) before any local LLM. Escalate only if simple underperforms.
-- Score recall + precision on INDIRECT, vs ground truth.
-- Write `docs/indirect_detection.md`; log numbers + failure cases to `FINDINGS.md`.
-- CHECKPOINT: report indirect recall/precision — the make-or-break number — including what kinds were missed.
-
-### Stage 3 — Honest overall read (Day 6–7)
-- Combine direct + indirect; report overall recall/precision, broken out by type. Record final numbers + failure patterns in `FINDINGS.md`.
-- CHECKPOINT: report final numbers and a verdict against the thresholds below.
-
-## DECISION THRESHOLDS (fixed NOW — do not renegotiate mid-build)
-Judged as a human-in-the-loop ASSISTANT, recall-first:
-- Direct identifiers: must reach ≥95% recall. Below 95% → NO (the easy part failing means local tooling isn't viable).
-- Indirect identifiers (the real test):
-  - ≥70% recall with tolerable precision → YES: wedge holds, build the tool.
-  - 40–70% recall → MAYBE: continue only if a clear improvement path exists.
-  - <40% recall → NO: local can't do the hard part, wedge collapses, idea cleanly killed.
-Missing indirect identifiers is the dangerous failure. "It caught the names" is NOT success. Hold the line on the indirect number.
-
-## WHY THIS TEST
-The cloud incumbent (Skimle) can throw a frontier model at indirect identifiers. The local wedge only wins if a LOCAL approach is good enough on that same hard part. This test isolates exactly that. Everything else (UI, audit trails, file formats, adoption) is downstream and irrelevant if this fails.
+## DOCUMENTATION
+- `VALIDATION_LOG.md` — running log of external numbers, method decisions, findings.
+  THE DELIVERABLE.
+- `docs/SCHEMA_MAPPING.md` — the frozen, justified label-class mapping.
+- `docs/DATASETS.md` — dataset provenance, license, sample size, seed, download date.
