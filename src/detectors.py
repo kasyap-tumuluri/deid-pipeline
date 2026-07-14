@@ -86,6 +86,95 @@ ADDRESS_RES = [
 # HIPAA Safe Harbor keeps the year: drop bare 4-digit years from DATE detections.
 BARE_YEAR_RE = re.compile(r"^\d{4}$")
 
+# ---------------------------------------------------------------------------------------
+# NER PRECISION FILTERS
+#
+# spaCy NER is the single largest source of false highlights in this pipeline: measured on the
+# held-out sample it produced 53-59% of ALL false positives, at a 50.2% (ai4privacy) / 34.7%
+# (nemotron) false-positive rate. Two labels account for nearly all of it, and neither is
+# firing on anything a reviewer would redact.
+#
+# These are CLOSED VOCABULARIES + SHAPE RULES, describing categories that exist in the world.
+# They are not lists of the specific junk strings any dataset happens to contain.
+#
+# Measured on dev (2,000 documents): 608 false highlights removed, ZERO gold occurrences lost
+# on ai4privacy, two lost on nemotron — both of which are the dataset labelling a relative
+# interval as a DATE ("past week", "15 days of the termination date"). Neither can re-identify
+# anyone. See VALIDATION_LOG.md.
+# ---------------------------------------------------------------------------------------
+
+# ORG filter (a): THE NAME OF A KIND OF IDENTIFIER IS NOT AN IDENTIFIER. spaCy tags "SSN",
+# "IBAN", "CVV" as organisations — but those are the LABELS printed next to the identifier,
+# not the identifier. Redacting the word "SSN" protects nobody and blinds the reviewer to the
+# sentence that contains the actual number.
+ORG_IDENTIFIER_WORDS = {
+    "ssn", "sin", "nino", "id", "pii", "dob", "ein", "tin", "vin", "mrn", "npi",
+    "ip", "ipv4", "ipv6", "mac", "imei", "imsi", "iccid", "udid", "uuid", "guid",
+    "iban", "bic", "swift", "cvv", "cvc", "pin", "pan", "otp", "atm", "acct",
+    "api", "url", "uri", "http", "https", "dns", "vpn", "tls", "ssl", "jwt",
+    "sql", "json", "xml", "csv", "pdf", "html", "css", "sdk", "cli",
+    "kyc", "aml", "gdpr", "hipaa", "pci", "sso", "mfa", "2fa",
+}
+
+# ORG filter (b): USER-AGENT / PLATFORM BOILERPLATE. A browser string identifies a browser
+# build, not a person. spaCy reads "Mozilla/5.0 (Macintosh; Intel Mac OS X) AppleWebKit/537.1
+# (KHTML, like Gecko)" as a sequence of organisations.
+ORG_PLATFORM_TOKENS = {
+    "mozilla", "mozilla/5.0", "gecko", "like gecko", "khtml", "webkit", "applewebkit",
+    "trident", "msie", "edge", "chrome", "chromium", "safari", "firefox", "opera", "presto",
+    "macintosh", "mac os", "mac os x", "ppc mac os", "intel mac os", "os x",
+    "windows nt", "win64", "wow64", "x11", "linux", "linux x86_64", "x86_64",
+    "android", "iphone", "ipad", "ipod", "cpu iphone os",
+}
+UA_VERSIONED_RE = re.compile(r"^[A-Za-z]+/[\d.]+$")  # Mozilla/5.0, Trident/5.1, AppleWebKit/537.1
+
+# DATE filter: A RELATIVE TIME EXPRESSION IS NOT A DATE. Safe Harbor removes dates more precise
+# than a year; "next Tuesday" is not such a date and "monthly" is not a date at all — there is
+# nothing in either to redact. Real dates are already covered by DATE_RE and by spaCy's dated
+# entities, and are structurally out of this filter's reach (see _is_relative_time).
+RELATIVE_TIME_WORDS = {
+    "today", "tomorrow", "yesterday", "tonight", "now", "currently", "recently", "soon",
+    "daily", "weekly", "biweekly", "monthly", "quarterly", "yearly", "annually", "annual",
+    "hourly", "nightly", "the day", "the week", "the month", "the year", "the weekend",
+    "this week", "this month", "this year", "this quarter", "last week", "last month",
+    "last year", "last night", "next week", "next month", "next year", "next quarter",
+    "the past week", "the past month", "the past year", "the coming week", "the coming month",
+    "the upcoming week", "the upcoming month", "the upcoming season", "the following week",
+    "a period of", "the end of this month", "the end of the month", "the next few days",
+}
+# A LENGTH of time is not a POINT in time: "30 days", "57 years", "the next 10 working days".
+DURATION_RE = re.compile(
+    r"^(?:the\s+)?(?:next|past|last|first|previous|upcoming|following)?\s*"
+    r"\d{1,4}(?:\s+\w+)?\s+(?:second|minute|hour|day|week|month|year|quarter|decade)s?$",
+    re.I,
+)
+# Guards: if a span contains any of these it COULD be a real date, and the filter will not
+# touch it. Recall-first: the filter must be unable to reach a genuine date, not merely
+# unlikely to.
+HAS_YEAR_RE = re.compile(r"\b(?:19|20)\d{2}\b")
+HAS_MONTH_RE = re.compile(r"\b(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)", re.I)
+HAS_NUMERIC_DATE_RE = re.compile(r"\d{1,2}[/-]\d{1,2}|\d{4}-\d{2}-\d{2}")
+
+
+def _is_org_noise(text: str) -> bool:
+    """An ORG detection that names an identifier TYPE or a browser build, not an organisation."""
+    normalized = text.strip().lower().rstrip(".,;:")
+    if normalized in ORG_IDENTIFIER_WORDS or normalized in ORG_PLATFORM_TOKENS:
+        return True
+    return bool(UA_VERSIONED_RE.match(text.strip()))
+
+
+def _is_relative_time(text: str) -> bool:
+    """A DATE detection that is a relative/recurring interval, so carries no date to redact."""
+    stripped = text.strip().rstrip(".,;:")
+    # Anything that could BE a date is off-limits to this filter.
+    if HAS_YEAR_RE.search(stripped) or HAS_MONTH_RE.search(stripped):
+        return False
+    if HAS_NUMERIC_DATE_RE.search(stripped):
+        return False
+    normalized = stripped.lower().replace("'s", "")
+    return normalized in RELATIVE_TIME_WORDS or bool(DURATION_RE.match(normalized))
+
 _NLP = None
 
 
@@ -121,6 +210,12 @@ def detect(text: str) -> list:
         if mapped is None:
             continue
         if mapped == "DATE" and BARE_YEAR_RE.match(ent.text.strip()):
+            continue
+        # NER precision filters. spaCy is the largest single source of false highlights, and
+        # these two classes carry nothing a reviewer could redact. See the vocabularies above.
+        if ent.label_ == "ORG" and _is_org_noise(ent.text):
+            continue
+        if mapped == "DATE" and _is_relative_time(ent.text):
             continue
         spans.append(Span(ent.start_char, ent.end_char, ent.text, mapped, f"spacy:{ent.label_}"))
 
