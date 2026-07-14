@@ -75,8 +75,11 @@ _STREET_WORD = r"(?:[A-Z][A-Za-z]+\.?|[NSEW]{1,2}\.?|\d{1,3}(?:st|nd|rd|th))"
 ADDRESS_RES = [
     re.compile(rf"\b\d{{1,5}}\s+(?:{_STREET_WORD}\s+){{1,3}}(?:{_STREET_SUFFIX})\b\.?"),
     re.compile(r"\b(?:Apt|Apartment|Suite|Ste|Unit|Bldg|Building)\.?\s*#?\s*\d+\w*"),
-    # US ZIP / ZIP+4. A postal code is a world-shape; the precision cost of five-digit
-    # collisions is accepted deliberately — this project is recall-first.
+    # US ZIP / ZIP+4. This comment used to claim that five-digit collisions made this "the big
+    # FP generator". MEASURED ON THE HELD-OUT SAMPLE, THAT WAS WRONG: 0.01 FP/doc (ai4privacy)
+    # and 0.03 FP/doc (nemotron), while being the SOLE detector of 71 gold occurrences across
+    # the two corpora. It is one of the cheapest patterns here and it pays for itself.
+    # The expensive shape is the reference-code pattern in ID_RES. See VALIDATION_LOG.md.
     re.compile(r"\b\d{5}(?:-\d{4})?\b"),
 ]
 
